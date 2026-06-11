@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Frações — Revisão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --p: #7c3aed; --p2: #a78bfa; --p-bg: #f5f3ff; --p-light: #ede9fe;
+    --g: #059669;  --g-light: #d1fae5;
+    --pk: #db2777; --pk-light: #fce7f3;
+    --am: #b45309; --am-light: #fef3c7;
+    --b: #2563eb;  --b-light: #dbeafe;
+    --tx: #1e1b4b; --tx2: #6b7280; --border: #e8e0ff;
+    --card-shadow: 0 4px 20px rgba(124,58,237,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  body { font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: var(--p-bg); color: var(--tx); min-height: 100vh; padding-bottom: 40px; }
+
+  .header { background: linear-gradient(145deg,#4c1d95,#7c3aed,#a855f7); color: white; padding: 18px 20px 14px; text-align: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 4px 24px rgba(109,40,217,0.35); }
+  .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .header-label { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 3px 12px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; }
+  .stars-box { display: flex; gap: 2px; background: rgba(255,255,255,0.15); border-radius: 999px; padding: 5px 10px; }
+  .s-icon { font-size: 1rem; opacity: 0.25; filter: grayscale(1); transition: all 0.3s ease; display: inline-block; }
+  .s-icon.lit { opacity: 1; filter: none; animation: starPop 0.45s cubic-bezier(.4,0,.2,1); }
+  @keyframes starPop { 0% { transform: scale(0) rotate(-20deg); } 60% { transform: scale(1.35) rotate(8deg); } 100% { transform: scale(1) rotate(0); } }
+  .header h1 { font-size: 1.45rem; font-weight: 900; letter-spacing: -0.5px; }
+  .header-sub { font-size: 0.78rem; opacity: 0.8; font-weight: 500; margin-top: 2px; }
+  .progress-wrap { background: rgba(255,255,255,0.2); height: 5px; border-radius: 999px; margin-top: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg,#fbbf24,#fde68a); border-radius: 999px; transition: width 0.55s cubic-bezier(.4,0,.2,1); }
+
+  .tab-bar { background: white; display: flex; padding: 10px 12px; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; position: sticky; top: 104px; z-index: 9; }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn { flex-shrink: 0; padding: 8px 15px; border-radius: 999px; border: none; background: var(--p-light); font-family: inherit; font-size: 0.8rem; font-weight: 700; color: var(--p); cursor: pointer; transition: all 0.2s ease; white-space: nowrap; -webkit-user-select: none; user-select: none; min-height: 42px; }
+  .tab-btn.active { background: var(--p); color: white; box-shadow: 0 4px 12px rgba(124,58,237,0.4); transform: scale(1.04); }
+
+  .section { display: none; padding: 18px 16px; }
+  .section.active { display: block; animation: slideUp 0.3s ease; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .mascot { display: flex; gap: 12px; align-items: flex-start; background: white; border-radius: 20px; padding: 16px; margin-bottom: 14px; box-shadow: var(--card-shadow); border: 2px solid var(--border); }
+  .mascot-emoji { font-size: 2.2rem; flex-shrink: 0; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-7px) rotate(4deg); } }
+  .mascot-name { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--p); margin-bottom: 4px; }
+  .mascot-text { font-size: 0.91rem; font-weight: 500; line-height: 1.6; color: var(--tx); }
+
+  .card { background: white; border-radius: 20px; padding: 20px; margin-bottom: 14px; box-shadow: var(--card-shadow); }
+  .card-title { font-size: 1rem; font-weight: 800; margin-bottom: 13px; display: flex; align-items: center; gap: 8px; }
+
+  .hero-card { border-radius: 20px; padding: 22px 20px; margin-bottom: 14px; color: white; }
+  .hero-card.roxo { background: linear-gradient(135deg,#5b21b6,#7c3aed); box-shadow: 0 8px 24px rgba(124,58,237,0.3); }
+  .hero-card.verde { background: linear-gradient(135deg,#065f46,#059669); box-shadow: 0 8px 24px rgba(5,150,105,0.3); }
+  .hero-card.azul  { background: linear-gradient(135deg,#1e3a8a,#2563eb); box-shadow: 0 8px 24px rgba(37,99,235,0.3); }
+  .hero-card.pink  { background: linear-gradient(135deg,#9d174d,#db2777); box-shadow: 0 8px 24px rgba(219,39,119,0.3); }
+  .hero-card.am    { background: linear-gradient(135deg,#78350f,#b45309); box-shadow: 0 8px 24px rgba(180,83,9,0.3); }
+  .hero-card h2 { font-size: 1.08rem; font-weight: 900; margin-bottom: 8px; }
+  .hero-card p  { font-size: 0.91rem; opacity: 0.9; line-height: 1.65; }
+
+  .pill { display: inline-flex; align-items: center; padding: 5px 14px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+  .pill-p  { background: var(--p-light);  color: var(--p); }
+  .pill-g  { background: var(--g-light);  color: var(--g); }
+  .pill-pk { background: var(--pk-light); color: var(--pk); }
+  .pill-am { background: var(--am-light); color: var(--am); }
+  .pill-b  { background: var(--b-light);  color: var(--b); }
+
+  .box { border-radius: 14px; padding: 15px 17px; margin: 10px 0; font-size: 0.91rem; line-height: 1.7; font-weight: 500; }
+  .box-p  { background: var(--p-light);  border-left: 4px solid var(--p); }
+  .box-g  { background: var(--g-light);  border-left: 4px solid var(--g); }
+  .box-pk { background: var(--pk-light); border-left: 4px solid var(--pk); }
+  .box-am { background: var(--am-light); border-left: 4px solid var(--am); }
+  .box-b  { background: var(--b-light);  border-left: 4px solid var(--b); }
+
+  .steps { display: flex; flex-direction: column; gap: 11px; }
+  .step  { display: flex; gap: 12px; align-items: flex-start; }
+  .step-dot { min-width: 32px; height: 32px; border-radius: 50%; background: var(--p); color: white; font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 8px rgba(124,58,237,0.3); }
+  .step-dot.g  { background: var(--g); box-shadow: 0 2px 8px rgba(5,150,105,0.3); }
+  .step-dot.pk { background: var(--pk); box-shadow: 0 2px 8px rgba(219,39,119,0.3); }
+  .step-dot.b  { background: var(--b); box-shadow: 0 2px 8px rgba(37,99,235,0.3); }
+  .step-dot.am { background: var(--am); box-shadow: 0 2px 8px rgba(180,83,9,0.3); }
+  .step-dot.emoji { background: transparent; box-shadow: none; font-size: 1.3rem; }
+  .step-body { flex: 1; font-size: 0.91rem; line-height: 1.65; font-weight: 500; padding-top: 5px; }
+
+  /* ── FRAÇÃO INLINE ── */
+  .fr { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; vertical-align: middle; margin: 0 3px; font-family: 'Courier New', monospace; }
+  .fr .n { border-bottom: 2px solid currentColor; padding: 0 3px; font-weight: 800; font-size: 0.92em; }
+  .fr .d { padding: 0 3px; font-weight: 800; font-size: 0.92em; }
+  .fr-big { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.2; margin: 0 5px; font-family: 'Courier New', monospace; }
+  .fr-big .n { border-bottom: 3px solid currentColor; padding: 1px 6px; font-weight: 900; font-size: 1.35rem; }
+  .fr-big .d { padding: 1px 6px; font-weight: 900; font-size: 1.35rem; }
+
+  /* ── BARRA VISUAL DE FRAÇÃO ── */
+  .frac-vis-row { display: flex; gap: 14px; flex-wrap: wrap; margin: 12px 0; align-items: flex-end; }
+  .frac-vis { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .frac-bar-wrap { height: 22px; background: #f0f0f0; border-radius: 6px; overflow: hidden; border: 1.5px solid #ddd; }
+  .frac-bar-fill { height: 100%; background: var(--p); border-radius: 6px; }
+  .frac-bar-fill.g  { background: var(--g); }
+  .frac-bar-fill.pk { background: var(--pk); }
+  .frac-bar-fill.am { background: var(--am); }
+  .frac-bar-fill.b  { background: var(--b); }
+  .frac-lbl { font-size: 0.88rem; font-weight: 800; color: var(--tx); text-align: center; }
+
+  /* ── BARRA DO INTEIRO (com divisórias) ── */
+  .inteiro-wrap { margin: 12px 0; }
+  .inteiro-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--tx2); margin-bottom: 5px; }
+  .inteiro-bar { display: flex; height: 28px; border-radius: 8px; overflow: hidden; border: 2px solid var(--border); }
+  .inteiro-part { flex: 1; border-right: 1.5px solid rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; color: rgba(255,255,255,0.9); transition: background 0.3s; }
+  .inteiro-part:last-child { border-right: none; }
+  .inteiro-part.filled-p  { background: var(--p); }
+  .inteiro-part.filled-g  { background: var(--g); }
+  .inteiro-part.filled-pk { background: var(--pk); }
+  .inteiro-part.empty     { background: #f3f4f6; color: var(--tx2); }
+
+  /* ── OPERAÇÃO DARK ── */
+  .op-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 16px; background: #1e1b4b; border-radius: 14px; margin: 10px 0; color: white; font-size: 1rem; font-weight: 700; font-family: 'Courier New', monospace; }
+  .op-sym  { font-size: 1.2rem; font-weight: 900; color: #c4b5fd; }
+  .op-sym.g  { color: #6ee7b7; }
+  .op-sym.pk { color: #f9a8d4; }
+  .op-res  { color: #fcd34d; font-weight: 900; }
+  .op-gray { color: #9ca3af; font-size: 0.8rem; }
+
+  /* ── CORTE (cross-cancellation) ── */
+  .cc-wrap { background: #1e1b4b; border-radius: 14px; padding: 16px; margin: 10px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .cc-frac { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .cc-num, .cc-den { min-width: 36px; text-align: center; font-family: 'Courier New', monospace; font-size: 1.15rem; font-weight: 800; color: white; position: relative; }
+  .cc-line { width: 30px; height: 2.5px; background: #c4b5fd; }
+  .corte { text-decoration: line-through; text-decoration-color: #f9a8d4; text-decoration-thickness: 2.5px; opacity: 0.45; font-size: 0.9em; margin-right: 2px; }
+  .novo { color: #fbbf24; font-weight: 900; }
+  .cc-op { font-size: 1.3rem; font-weight: 900; color: #c4b5fd; }
+  .cc-eq { font-size: 1.3rem; font-weight: 900; color: #6ee7b7; }
+
+  /* ── PORCENTO VISUAL ── */
+  .pct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .pct-card { border-radius: 14px; padding: 12px 14px; text-align: center; }
+  .pct-card.p  { background: var(--p-light); }
+  .pct-card.g  { background: var(--g-light); }
+  .pct-card.pk { background: var(--pk-light); }
+  .pct-card.am { background: var(--am-light); }
+  .pct-card.b  { background: var(--b-light); }
+  .pct-num { font-size: 1.5rem; font-weight: 900; }
+  .pct-card.p  .pct-num { color: var(--p); }
+  .pct-card.g  .pct-num { color: var(--g); }
+  .pct-card.pk .pct-num { color: var(--pk); }
+  .pct-card.am .pct-num { color: var(--am); }
+  .pct-card.b  .pct-num { color: var(--b); }
+  .pct-eq { font-size: 0.8rem; font-weight: 700; color: var(--tx2); margin-top: 2px; }
+
+  /* ── EQUAÇÃO VISUAL ── */
+  .eq-line { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; background: #1e1b4b; border-radius: 14px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 1rem; font-weight: 700; color: white; flex-wrap: wrap; }
+  .eq-op { color: #c4b5fd; font-size: 1.1rem; }
+  .eq-res { color: #fcd34d; }
+  .eq-gray { color: #9ca3af; font-size: 0.78rem; }
+  .eq-highlight { color: #6ee7b7; font-weight: 900; }
+
+  /* ── CORTE CRUZADO ── */
+  .c-old { color: #ef4444; text-decoration: line-through; text-decoration-thickness: 2px; font-weight: 800; opacity: 0.8; }
+  .c-new { color: #059669; font-weight: 900; margin-left: 3px; }
+  .corte-box { background: var(--g-light); border-radius: 14px; padding: 16px; text-align: center; margin: 10px 0; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .corte-seta { background: var(--am-light); border: 2px solid var(--am); border-radius: 10px; padding: 6px 12px; font-size: 0.8rem; font-weight: 800; color: var(--am); }
+  .hier-box { border-radius: 10px; padding: 10px 16px; font-size: 0.88rem; font-weight: 800; text-align: center; }
+  .mt { margin-top: 11px; }
+
+  /* ── QUIZ ── */
+  .quiz-q    { font-size: 0.97rem; font-weight: 700; margin-bottom: 15px; line-height: 1.6; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 9px; }
+  .quiz-opt { padding: 15px 18px; border-radius: 16px; border: 2px solid var(--border); background: white; font-family: inherit; font-size: 0.93rem; font-weight: 600; cursor: pointer; text-align: left; color: var(--tx); transition: border-color 0.15s, background 0.15s, transform 0.1s; -webkit-user-select: none; user-select: none; min-height: 54px; display: flex; align-items: center; }
+  .quiz-opt:not(:disabled):active { transform: scale(0.97); }
+  .quiz-opt:not(:disabled):hover  { border-color: var(--p2); background: var(--p-bg); }
+  .quiz-opt.ok  { background: var(--g-light);  border-color: var(--g);  color: #065f46; animation: bounceIn 0.4s ease; }
+  .quiz-opt.nok { background: var(--pk-light); border-color: var(--pk); color: #9d174d; animation: shakeIt  0.4s ease; }
+  @keyframes bounceIn { 0% { transform: scale(0.95); } 50% { transform: scale(1.04); } 100% { transform: scale(1); } }
+  @keyframes shakeIt  { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+  .quiz-fb { margin-top: 13px; padding: 13px 16px; border-radius: 13px; font-size: 0.9rem; line-height: 1.65; font-weight: 500; display: none; }
+  .quiz-fb.show { display: block; animation: slideUp 0.3s ease; }
+  .quiz-fb.ok  { background: var(--g-light);  color: #065f46; }
+  .quiz-fb.nok { background: var(--pk-light); color: #9d174d; }
+  .quiz-hint { font-size: 0.79rem; color: var(--tx2); margin-top: 10px; font-weight: 500; background: #f9fafb; padding: 9px 13px; border-radius: 10px; }
+
+  .reveal-content { display: none; margin-top: 11px; animation: slideUp 0.35s ease; }
+  .reveal-content.show { display: block; }
+
+  .btn { display: block; width: 100%; padding: 15px 16px; border-radius: 16px; border: none; font-family: inherit; font-size: 0.97rem; font-weight: 700; cursor: pointer; transition: transform 0.12s, opacity 0.12s; margin-top: 11px; letter-spacing: 0.1px; -webkit-user-select: none; user-select: none; min-height: 54px; }
+  .btn:active { transform: scale(0.96); opacity: 0.88; }
+  .btn-p     { background: linear-gradient(135deg,#6d28d9,#7c3aed); color: white; box-shadow: 0 4px 16px rgba(124,58,237,0.38); }
+  .btn-g     { background: linear-gradient(135deg,#047857,#059669); color: white; box-shadow: 0 4px 16px rgba(5,150,105,0.33); }
+  .btn-pk    { background: linear-gradient(135deg,#be185d,#db2777); color: white; box-shadow: 0 4px 16px rgba(219,39,119,0.33); }
+  .btn-b     { background: linear-gradient(135deg,#1d4ed8,#2563eb); color: white; box-shadow: 0 4px 16px rgba(37,99,235,0.33); }
+  .btn-am    { background: linear-gradient(135deg,#78350f,#b45309); color: white; box-shadow: 0 4px 16px rgba(180,83,9,0.33); }
+  .btn-ghost { background: white; border: 2px solid var(--p); color: var(--p); }
+
+  .passo-badge { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 5px 16px 5px 5px; font-size: 0.82rem; font-weight: 800; margin-bottom: 13px; }
+  .passo-badge .num { width: 26px; height: 26px; border-radius: 50%; color: white; font-size: 0.74rem; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+  .pb-p  { background: var(--p-light);  color: var(--p);  } .pb-p  .num { background: var(--p); }
+  .pb-g  { background: var(--g-light);  color: var(--g);  } .pb-g  .num { background: var(--g); }
+  .pb-am { background: var(--am-light); color: var(--am); } .pb-am .num { background: var(--am); }
+  .pb-pk { background: var(--pk-light); color: var(--pk); } .pb-pk .num { background: var(--pk); }
+  .pb-b  { background: var(--b-light);  color: var(--b);  } .pb-b  .num { background: var(--b); }
+
+  .tbl { width: 100%; border-collapse: collapse; font-size: 0.89rem; border-radius: 14px; overflow: hidden; }
+  .tbl th { padding: 11px 13px; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+  .tbl th.p { background: var(--p-light); color: var(--p); } .tbl th.g { background: var(--g-light); color: var(--g); } .tbl th.b { background: var(--b-light); color: var(--b); } .tbl th.pk { background: var(--pk-light); color: var(--pk); } .tbl th.am { background: var(--am-light); color: var(--am); }
+  .tbl td { padding: 11px 13px; border-bottom: 1px solid #f0f0f0; font-weight: 500; }
+  .tbl tr:last-child td { border-bottom: none; }
+  .score-bar-wrap { background: #ede9fe; border-radius: 999px; height: 9px; margin: 10px 0 5px; overflow: hidden; }
+  .score-bar-fill { height: 100%; background: linear-gradient(90deg,var(--p),var(--p2)); border-radius: 999px; transition: width 0.5s cubic-bezier(.4,0,.2,1); }
+  .score-txt { font-size: 0.82rem; color: var(--tx2); text-align: center; font-weight: 600; }
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 11px 0; }
+  .vs-cell { border-radius: 14px; padding: 15px 13px; font-size: 0.87rem; line-height: 1.65; font-weight: 500; }
+  .vs-cell.p  { background: var(--p-light); } .vs-cell.g  { background: var(--g-light); }
+  .vs-cell.b  { background: var(--b-light); } .vs-cell.pk { background: var(--pk-light); }
+  .vs-cell h4 { font-size: 0.93rem; font-weight: 800; margin-bottom: 7px; }
+  .vs-cell.p h4 { color: var(--p); } .vs-cell.g h4 { color: var(--g); } .vs-cell.b h4 { color: var(--b); } .vs-cell.pk h4 { color: var(--pk); }
+  p { line-height: 1.65; }
+  .mt { margin-top: 11px; } .mt8 { margin-top: 8px; }
+
+  .streak { display: none; align-items: center; justify-content: center; gap: 6px; background: linear-gradient(135deg,#d97706,#f59e0b); color: white; border-radius: 999px; padding: 8px 20px; font-size: 0.88rem; font-weight: 800; margin: 0 auto 14px; width: fit-content; box-shadow: 0 4px 12px rgba(245,158,11,0.4); animation: slideUp 0.3s ease; }
+  .streak.show { display: flex; }
+
+  .toast { position: fixed; top: 130px; left: 50%; transform: translateX(-50%) translateY(-20px); background: #1e1b4b; color: white; border-radius: 999px; padding: 10px 22px; font-size: 0.88rem; font-weight: 700; z-index: 99; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .confetti-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden; }
+  .cf { position: absolute; top: -20px; animation: cfFall linear forwards; }
+  @keyframes cfFall { 0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg) scale(0.8); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<div class="confetti-wrap" id="cfWrap"></div>
+<div class="toast" id="toast"></div>
+
+<div class="header">
+  <div class="header-row">
+    <div class="header-label">Colégio Militar · Prep</div>
+    <div class="stars-box">
+      <span class="s-icon" id="s1">⭐</span>
+      <span class="s-icon" id="s2">⭐</span>
+      <span class="s-icon" id="s3">⭐</span>
+      <span class="s-icon" id="s4">⭐</span>
+    </div>
+  </div>
+  <h1>Frações 🍕</h1>
+  <div class="header-sub">Revisão passo a passo — você consegue! 💜</div>
+  <div class="progress-wrap"><div class="progress-fill" id="progressFill" style="width:14%"></div></div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="0">🍕 O Inteiro</button>
+  <button class="tab-btn"        data-tab="1">➕ Somar/Subtr.</button>
+  <button class="tab-btn"        data-tab="2">✂️ Multiplicar</button>
+  <button class="tab-btn"        data-tab="3">% Porcentagem</button>
+  <button class="tab-btn"        data-tab="4">✂️ Expressões</button>
+  <button class="tab-btn"        data-tab="5">🧪 Treino</button>
+  <button class="tab-btn"        data-tab="6">📋 Resumo</button>
+</div>
+
+<!-- ══ SEÇÃO 0 — O INTEIRO ══ -->
+<div class="section active" id="sec0">
+  <div class="mascot">
+    <div class="mascot-emoji">🦉</div>
+    <div>
+      <div class="mascot-name">Olívio, seu professor</div>
+      <div class="mascot-text">A chave pra entender fração é entender o <strong>inteiro</strong>. Fração é sempre uma parte de alguma coisa. Vamos ver isso com calma! 🍕</div>
+    </div>
+  </div>
+
+  <div class="hero-card roxo">
+    <h2>🍕 Fração = parte de um inteiro</h2>
+    <p>O inteiro é o todo, o completo. Quando dividimos o inteiro em partes iguais, cada parte é uma fração.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🍫 Entendendo com chocolate</div>
+    <p style="font-size:0.9rem; color:var(--tx2); font-weight:500; margin-bottom:12px">Imagine uma barra de chocolate. O inteiro é a barra toda.</p>
+
+    <div class="inteiro-wrap">
+      <div class="inteiro-label">Barra inteira = 1 (= 4 quadradinhos)</div>
+      <div class="inteiro-bar">
+        <div class="inteiro-part filled-p">1</div>
+        <div class="inteiro-part filled-p">2</div>
+        <div class="inteiro-part filled-p">3</div>
+        <div class="inteiro-part filled-p">4</div>
+      </div>
+    </div>
+
+    <div class="inteiro-wrap">
+      <div class="inteiro-label">Você comeu 1 quadradinho → tem <span style="color:var(--p);font-weight:900">1/4</span></div>
+      <div class="inteiro-bar">
+        <div class="inteiro-part filled-p">✓</div>
+        <div class="inteiro-part empty"></div>
+        <div class="inteiro-part empty"></div>
+        <div class="inteiro-part empty"></div>
+      </div>
+    </div>
+
+    <div class="inteiro-wrap">
+      <div class="inteiro-label">Você comeu 3 quadradinhos → tem <span style="color:var(--g);font-weight:900">3/4</span></div>
+      <div class="inteiro-bar">
+        <div class="inteiro-part filled-g">✓</div>
+        <div class="inteiro-part filled-g">✓</div>
+        <div class="inteiro-part filled-g">✓</div>
+        <div class="inteiro-part empty"></div>
+      </div>
+    </div>
+
+    <div class="inteiro-wrap">
+      <div class="inteiro-label">Você comeu tudo → tem <span style="color:var(--pk);font-weight:900">4/4 = 1</span> (o inteiro!)</div>
+      <div class="inteiro-bar">
+        <div class="inteiro-part filled-pk">✓</div>
+        <div class="inteiro-part filled-pk">✓</div>
+        <div class="inteiro-part filled-pk">✓</div>
+        <div class="inteiro-part filled-pk">✓</div>
+      </div>
+    </div>
+
+    <div class="box box-p mt">
+      💡 <strong>O denominador</strong> (baixo) = em quantas partes iguais o inteiro foi cortado<br>
+      💡 <strong>O numerador</strong> (cima) = quantas partes você tem
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔑 A regra de ouro do inteiro</div>
+    <div class="box box-am">
+      Quando o <strong>numerador = denominador</strong> → a fração vale <strong>1 inteiro</strong><br><br>
+      <span class="fr" style="color:var(--am)"><span class="n">2</span><span class="d">2</span></span> = 1 &nbsp;&nbsp;
+      <span class="fr" style="color:var(--am)"><span class="n">5</span><span class="d">5</span></span> = 1 &nbsp;&nbsp;
+      <span class="fr" style="color:var(--am)"><span class="n">8</span><span class="d">8</span></span> = 1 &nbsp;&nbsp;
+      <span class="fr" style="color:var(--am)"><span class="n">100</span><span class="d">100</span></span> = 1
+    </div>
+    <div class="box box-g mt8">
+      Quando o <strong>numerador &lt; denominador</strong> → a fração vale <strong>menos de 1</strong> (uma parte do inteiro)<br><br>
+      <span class="fr" style="color:var(--g)"><span class="n">1</span><span class="d">2</span></span> &nbsp;
+      <span class="fr" style="color:var(--g)"><span class="n">3</span><span class="d">4</span></span> &nbsp;
+      <span class="fr" style="color:var(--g)"><span class="n">7</span><span class="d">10</span></span>
+      &nbsp;← todas menores que 1
+    </div>
+    <div class="box box-pk mt8">
+      Quando o <strong>numerador &gt; denominador</strong> → a fração vale <strong>mais de 1</strong> (mais que um inteiro)<br><br>
+      <span class="fr" style="color:var(--pk)"><span class="n">5</span><span class="d">4</span></span> = 1 inteiro + <span class="fr" style="color:var(--pk)"><span class="n">1</span><span class="d">4</span></span> extra
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📏 Vendo na linha numérica</div>
+    <div style="margin: 14px 0; overflow-x: auto;">
+      <div style="min-width: 300px; position: relative; height: 60px;">
+        <div style="position:absolute; top:28px; left:10px; right:10px; height:3px; background: linear-gradient(90deg,var(--p),var(--pk)); border-radius:2px;"></div>
+        <!-- Marks -->
+        <div style="position:absolute; top:18px; left:10px; display:flex; flex-direction:column; align-items:center; gap:3px;">
+          <div style="width:2px;height:20px;background:var(--tx);"></div>
+          <span style="font-size:0.75rem;font-weight:800;color:var(--tx);">0</span>
+        </div>
+        <div style="position:absolute; top:18px; left:calc(25% + 2.5px); display:flex; flex-direction:column; align-items:center; gap:3px;">
+          <div style="width:2px;height:16px;background:var(--p);"></div>
+          <span style="font-size:0.7rem;font-weight:800;color:var(--p);">1/4</span>
+        </div>
+        <div style="position:absolute; top:18px; left:calc(50%); display:flex; flex-direction:column; align-items:center; gap:3px;">
+          <div style="width:2px;height:20px;background:var(--g);"></div>
+          <span style="font-size:0.75rem;font-weight:800;color:var(--g);">1/2</span>
+        </div>
+        <div style="position:absolute; top:18px; left:calc(75% - 2.5px); display:flex; flex-direction:column; align-items:center; gap:3px;">
+          <div style="width:2px;height:16px;background:var(--am);"></div>
+          <span style="font-size:0.7rem;font-weight:800;color:var(--am);">3/4</span>
+        </div>
+        <div style="position:absolute; top:18px; right:10px; display:flex; flex-direction:column; align-items:center; gap:3px;">
+          <div style="width:2px;height:20px;background:var(--pk);"></div>
+          <span style="font-size:0.75rem;font-weight:800;color:var(--pk);">1</span>
+        </div>
+      </div>
+    </div>
+    <div class="box box-p">
+      As frações vivem <strong>entre 0 e 1</strong> (quando menores que 1). O 1 é o inteiro. Tudo acima de 1 é mais que um inteiro!
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔢 Numerador e Denominador — visual</div>
+    <div style="display:flex; justify-content:center; margin: 14px 0 8px;">
+      <div style="text-align:center; background:var(--p-light); border-radius:20px; padding:20px 36px; border:2px solid var(--border);">
+        <div style="font-size:0.75rem; font-weight:800; color:var(--p); letter-spacing:0.5px; margin-bottom:4px;">NUMERADOR — quantas partes eu tenho</div>
+        <div style="font-size:2.8rem; font-weight:900; color:var(--p); font-family:'Courier New',monospace; line-height:1;">3</div>
+        <div style="width:60px; height:4px; background:var(--p); border-radius:2px; margin: 6px auto;"></div>
+        <div style="font-size:2.8rem; font-weight:900; color:var(--g); font-family:'Courier New',monospace; line-height:1;">4</div>
+        <div style="font-size:0.75rem; font-weight:800; color:var(--g); letter-spacing:0.5px; margin-top:4px;">DENOMINADOR — em quantas partes o inteiro foi dividido</div>
+      </div>
+    </div>
+    <div class="box box-g">
+      <strong style="color:var(--g)">3/4</strong> → a barra foi cortada em <strong>4</strong> partes iguais, e eu tenho <strong>3</strong> delas.
+    </div>
+  </div>
+
+  <div class="card" id="quizInteiro">
+    <div class="card-title"><span class="pill pill-p">Teste rápido</span></div>
+    <div class="quiz-q">Uma pizza foi cortada em 8 fatias. Você comeu 5 fatias. Qual fração representa o que você comeu?</div>
+    <div class="quiz-opts">
+      <button class="quiz-opt" data-quiz="quizInteiro" data-ok="0">5/3</button>
+      <button class="quiz-opt" data-quiz="quizInteiro" data-ok="0">8/5</button>
+      <button class="quiz-opt" data-quiz="quizInteiro" data-ok="1">5/8</button>
+      <button class="quiz-opt" data-quiz="quizInteiro" data-ok="0">3/8</button>
+    </div>
+    <div class="quiz-fb" id="fb-quizInteiro"></div>
+    <div class="quiz-hint">💡 Numerador = partes que você tem (5). Denominador = total de partes (8). → 5/8</div>
+  </div>
+
+  <button class="btn btn-p" data-tab="1">Ver como somar frações 👉</button>
+</div>
+
+<!-- ══ SEÇÃO 1 — SOMAR E SUBTRAIR ══ -->
+<div class="section" id="sec1">
+  <div class="mascot">
+    <div class="mascot-emoji">🦉</div>
+    <div>
+      <div class="mascot-name">Olívio diz</div>
+      <div class="mascot-text">Para somar frações, o <strong>denominador precisa ser igual</strong>. Quando não é, a gente usa o MMC para igualar. Vamos ver! ➕</div>
+    </div>
+  </div>
+
+  <div class="hero-card verde">
+    <h2>➕ Somar e Subtrair Frações</h2>
+    <p>O segredo: sempre deixar o denominador igual antes de operar!</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">😊 Caso fácil — mesmo denominador</div>
+    <div class="box box-g">
+      Denominadores iguais → mantém o denominador, <strong>opera só os numeradores</strong>.<br><br>
+      <span class="fr" style="color:var(--p)"><span class="n">3</span><span class="d">8</span></span>
+      +
+      <span class="fr" style="color:var(--g)"><span class="n">2</span><span class="d">8</span></span>
+      =
+      <span class="fr" style="color:var(--pk)"><span class="n">5</span><span class="d">8</span></span>
+      ✅ &nbsp; (3+2=5, denominador fica 8)
+    </div>
+    <div class="inteiro-wrap mt">
+      <div class="inteiro-label">3/8 + 2/8 = 5/8 da barra</div>
+      <div class="inteiro-bar">
+        <div class="inteiro-part filled-p" style="flex:3;font-size:0.7rem">3/8</div>
+        <div class="inteiro-part filled-g" style="flex:2;font-size:0.7rem">2/8</div>
+        <div class="inteiro-part empty"    style="flex:3"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚡ Caso difícil — denominadores diferentes</div>
+    <p style="font-size:0.88rem; color:var(--tx2); font-weight:500; margin-bottom:10px">Quando os denominadores são diferentes, use o <strong>MMC</strong> para igualar.</p>
+
+    <button class="btn btn-ghost" data-reveal="soma1">👀 Ver passo a passo: 1/3 + 1/4</button>
+    <div class="reveal-content" id="soma1">
+      <div class="steps mt">
+        <div class="step">
+          <div class="step-dot">1</div>
+          <div class="step-body">Calcular MMC(3, 4) = <strong>12</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-dot g">2</div>
+          <div class="step-body">
+            Transformar cada fração para ter denominador 12:<br>
+            <span class="fr" style="color:var(--p)"><span class="n">1</span><span class="d">3</span></span>
+            × <span class="fr" style="color:var(--am)"><span class="n">4</span><span class="d">4</span></span>
+            = <span class="fr" style="color:var(--p)"><span class="n">4</span><span class="d">12</span></span>
+            &nbsp;&nbsp;
+            <span class="fr" style="color:var(--g)"><span class="n">1</span><span class="d">4</span></span>
+            × <span class="fr" style="color:var(--am)"><span class="n">3</span><span class="d">3</span></span>
+            = <span class="fr" style="color:var(--g)"><span class="n">3</span><span class="d">12</span></span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-dot pk">3</div>
+          <div class="step-body">Agora mesmo denominador → some os numeradores:<br>
+          <span class="fr" style="color:var(--p)"><span class="n">4</span><span class="d">12</span></span>
+          + <span class="fr" style="color:var(--g)"><span class="n">3</span><span class="d">12</span></span>
+          = <span class="fr" style="color:var(--pk)"><span class="n">7</span><span class="d">12</span></span> ✅</div>
+        </div>
+      </div>
+      <div class="op-line">
+        <span class="fr" style="color:#c4b5fd"><span class="n">1</span><span class="d">3</span></span>
+        <span class="op-sym">+</span>
+        <span class="fr" style="color:#c4b5fd"><span class="n">1</span><span class="d">4</span></span>
+        <span class="op-sym">=</span>
+        <span class="fr" style="color:#6ee7b7"><span class="n">4</span><span class="d">12</span></span>
+        <span class="op-sym">+</span>
+        <span class="fr" style="color:#6ee7b7"><span class="n">3</span><span class="d">12</span></span>
+        <span class="op-sym">=</span>
+        <span class="fr op-res"><span class="n">7</span><span class="d">12</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">➖ Subtração — mesma ideia</div>
+    <div class="box box-p">
+      Mesmo denominador → subtrai os numeradores:<br>
+      <span class="fr" style="color:var(--p)"><span class="n">5</span><span class="d">8</span></span>
+      −
+      <span class="fr" style="color:var(--g)"><span class="n">2</span><span class="d">8</span></span>
+      =
+      <span class="fr" style="color:var(--pk)"><span class="n">3</span><span class="d">8</span></span>
+      ✅
+    </div>
+    <div class="box box-am mt8">
+      Denominadores diferentes → MMC, transforma, subtrai:<br>
+      <span class="fr" style="color:var(--p)"><span class="n">3</span><span class="d">4</span></span>
+      −
+      <span class="fr" style="color:var(--g)"><span class="n">1</span><span class="d">3</span></span>
+      → MMC=12 →
+      <span class="fr" style="color:var(--p)"><span class="n">9</span><span class="d">12</span></span>
+      −
+      <span class="fr" style="color:var(--g)"><span class="n">4</span><span class="d">12</span></span>
+      =
+      <span class="fr" style="color:var(--am)"><span class="n">5</span><span class="d">12</span></span>
+      ✅
+    </div>
+  </div>
+
+  <div class="card" id="quizSoma">
+    <div class="card-title"><span class="pill pill-g">Teste rápido</span></div>
+    <div class="quiz-q">Quanto é <span class="fr" style="color:var(--p)"><span class="n">1</span><span class="d">2</span></span> + <span class="fr" style="color:var(--g)"><span class="n">1</span><span class="d">6</span></span>?</div>
+    <div class="quiz-opts">
+      <button class="quiz-opt" data-quiz="quizSoma" data-ok="0">2/8</button>
+      <button class="quiz-opt" data-quiz="quizSoma" data-ok="1">4/6 = 2/3</button>
+      <button class="quiz-opt" data-quiz="quizSoma" data-ok="0">1/4</button>
+      <button class="quiz-opt" data-quiz="quizSoma" data-ok="0">2/12</button>
+    </div>
+    <div class="quiz-fb" id="fb-quizSoma"></div>
+    <div class="quiz-hint">💡 MMC(2,6)=6 → 1/2=3/6. Agora: 3/6+1/6=4/6=2/3 ✅</div>
+  </div>
+
+  <button class="btn btn-g" data-tab="2">Ver multiplicação com corte ✂️ →</button>
+</div>
+
+<!-- ══ SEÇÃO 2 — MULTIPLICAR COM CORTE ══ -->
+<div class="section" id="sec2">
+  <div class="mascot">
+    <div class="mascot-emoji">🦉</div>
+    <div>
+      <div class="mascot-name">Olívio diz</div>
+      <div class="mascot-text">Multiplicar frações é direto — num×num e den×den. Mas tem um <strong>truque incrível</strong>: você pode cortar antes de multiplicar e facilitar muito a conta! ✂️</div>
+    </div>
+  </div>
+
+  <div class="hero-card pink">
+    <h2>✂️ Multiplicar (com o truque do corte!)</h2>
+    <p>Você pode simplificar os números antes de multiplicar — fica muito mais fácil!</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✖️ Multiplicação básica</div>
+    <div class="box box-pk">
+      <strong style="color:var(--pk)">Regra:</strong> numerador × numerador e denominador × denominador.<br><br>
+      <span class="fr" style="color:var(--p)"><span class="n">a</span><span class="d">b</span></span>
+      ×
+      <span class="fr" style="color:var(--g)"><span class="n">c</span><span class="d">d</span></span>
+      =
+      <span class="fr" style="color:var(--pk)"><span class="n">a×c</span><span class="d">b×d</span></span>
+    </div>
+    <div class="op-line">
+      <span class="fr" style="color:#c4b5fd"><span class="n">2</span><span class="d">3</span></span>
+      <span class="op-sym">×</span>
+      <span class="fr" style="color:#c4b5fd"><span class="n">3</span><span class="d">4</span></span>
+      <span class="op-sym">=</span>
+      <span class="fr" style="color:#6ee7b7"><span class="n">6</span><span class="d">12</span></span>
+      <span class="op-sym">=</span>
+      <span class="fr op-res"><span class="n">1</span><span class="d">2</span></span>
+      <span class="op-gray">(simplificado pelo MDC=6)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✂️ O truque do corte — simplificar antes!</div>
+    <p style="font-size:0.9rem; color:var(--tx2); font-weight:500; margin-bottom:10px">Em vez de simplificar só no final, você pode cortar um número de cima com um de baixo (mesmo sendo de frações diferentes) <strong>antes de multiplicar</strong>.</p>
+
+    <div class="box box-am">
+      🔍 Olhe as duas frações juntas. Se um numerador e um denominador têm um fator em comum, você pode dividi-los agora!
+    </div>
+
+    <div class="passo-badge pb-pk"><div class="num">1</div> Sem o corte (jeito longo)</div>
+    <div class="op-line">
+      <span class="fr" style="color:#c4b5fd"><span class="n">4</span><span class="d">9</span></span>
+      <span class="op-sym">×</span>
+      <span class="fr" style="color:#c4b5fd"><span class="n">3</span><span class="d">8</span></span>
+      <span class="op-sym">=</span>
+      <span class="fr" style="color:#6ee7b7"><span class="n">12</span><span class="d">72</span></span>
+      <span class="op-sym">=</span>
+      <span class="fr op-res"><span class="n">1</span><span class="d">6</span></span>
+      <span class="op-gray">(teve que simplificar no final)</span>
+    </div>
+
+    <div class="passo-badge pb-g mt" style="margin-top:14px"><div class="num">2</div> Com o corte (jeito esperto) ✂️</div>
+    <p style="font-size:0.85rem; color:var(--tx2); font-weight:500; margin-bottom:8px">
+      Antes de multiplicar: o <strong>4</strong> (numerador) e o <strong>8</strong> (denominador) são divisíveis por 4. O <strong>3</strong> (numerador) e o <strong>9</strong> (denominador) são divisíveis por 3. Corta!
+    </p>
+    <div class="cc-wrap">
+      <div class="cc-frac">
+        <div class="cc-num"><span class="corte">4</span><span class="novo">1</span></div>
+        <div class="cc-line"></div>
+        <div class="cc-den"><span class="corte">9</span><span class="novo">3</span></div>
+      </div>
+      <div class="cc-op">×</div>
+      <div class="cc-frac">
+        <div class="cc-num"><span class="corte">3</span><span class="novo">1</span></div>
+        <div class="cc-line"></div>
+        <div class="cc-den"><span class="corte">8</span><span class="novo">2</span></div>
+      </div>
+      <div class="cc-eq">=</div>
+      <div class="cc-frac">
+        <div class="cc-num" style="color:#fbbf24">1</div>
+        <div class="cc-line" style="background:#fbbf24;"></div>
+        <div class="cc-den" style="color:#fbbf24">6</div>
+      </div>
+      <span style="color:#6ee7b7; font-size:0.85rem; font-weight:700;">direto! ✅</span>
+    </div>
+    <div class="box box-g">
+      💡 <strong>4 ÷ 4 = 1</strong> e <strong>8 ÷ 4 = 2</strong> → cortou o 4 com o 8<br>
+      💡 <strong>3 ÷ 3 = 1</strong> e <strong>9 ÷ 3 = 3</strong> → cortou o 3 com o 9<br>
+      Resultado: 1/3 × 1/2 = 1/6 ✅ (sem precisar simplificar no final!)
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✂️ Mais um exemplo de corte</div>
+    <p style="font-size:0.88rem; color:var(--tx2); font-weight:500; margin-bottom:8px">
+      Quanto é <span class="fr" style="color:var(--p)"><span class="n">2</span><span class="d">5</span></span> × <span class="fr" style="color:var(--g)"><span class="n">5</span><span class="d">6</span></span>?
+    </p>
+    <button class="btn btn-ghost" data-reveal="corte1">👀 Ver o corte</button>
+    <div class="reveal-content" id="corte1">
+      <p style="font-size:0.85rem; color:var(--tx2); font-weight:500; margin:10px 0 6px">O <strong>5</strong> em cima e o <strong>5</strong> em baixo se cortam (÷5). O <strong>2</strong> em cima e o <strong>6</strong> em baixo se cortam (÷2).</p>
+      <div class="cc-wrap">
+        <div class="cc-frac">
+          <div class="cc-num"><span class="corte">2</span><span class="novo">1</span></div>
+          <div class="cc-line"></div>
+          <div class="cc-den">5</div>
+        </div>
+        <div class="cc-op">×</div>
+        <div class="cc-frac">
+          <div class="cc-num"><span class="corte">5</span><span class="novo">1</span></div>
+          <div class="cc-line"></div>
+          <div class="cc-den"><span class="corte">6</span><span class="novo">3</span></div>
+        </div>
+        <div class="cc-eq">=</div>
+        <div class="cc-frac">
+          <div class="cc-num" style="color:#fbbf24">1</div>
+          <div class="cc-line" style="background:#fbbf24;"></div>
+          <div class="cc-den" style="color:#fbbf24">3</div>
+        </div>
+        <span style="color:#6ee7b7; font-size:0.85rem; font-weight:700;">= 1/3 ✅</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">➗ Divisão de frações</div>
+    <div class="box box-b">
+      <strong style="color:var(--b)">Regra:</strong> inverta a 2ª fração (vire de ponta cabeça) e <strong>multiplique</strong>. Pode usar o corte também!<br><br>
+      <span class="fr" style="color:var(--p)"><span class="n">3</span><span class="d">4</span></span>
+      ÷
+      <span class="fr" style="color:var(--g)"><span class="n">2</span><span class="d">3</span></span>
+      =
+      <span class="fr" style="color:var(--p)"><span class="n">3</span><span class="d">4</span></span>
+      ×
+      <span class="fr" style="color:var(--b)"><span class="n">3</span><span class="d">2</span></span>
+      =
+      <span class="fr" style="color:var(--b)"><span class="n">9</span><span class="d">8</span></span>
+    </div>
+    <div class="box box-am mt8">
+      💡 <strong>Inversa</strong> = fração virada. Inversa de <span class="fr" style="color:var(--am)"><span class="n">2</span><span class="d">3</span></span> é <span class="fr" style="color:var(--am)"><span class="n">3</span><span class="d">2</span></span>. Inversa de <span class="fr" style="color:var(--am)"><span class="n">5</span><span class="d">1</span></span> é <span class="fr" style="color:var(--am)"><span class="n">1</span><span class="d">5</span></span>.
+    </div>
+  </div>
+
+  <div class="card" id="quizCorte">
+    <div class="card-title"><span class="pill pill-pk">Teste rápido</span></div>
+    <div class="quiz-q">Usando o corte, quanto é <span class="fr" style="color:var(--p)"><span class="n">3</span><span class="d">8</span></span> × <span class="fr" style="color:var(--g)"><span class="n">4</span><span class="d">9</span></span>?</div>
+    <div class="quiz-opts">
+      <button class="quiz-opt" data-quiz="quizCorte" data-ok="0">12/72</button>
+      <button class="quiz-opt" data-quiz="quizCorte" data-ok="1">1/6</button>
+      <button class="quiz-opt" data-quiz="quizCorte" data-ok="0">7/17</button>
+      <button class="quiz-opt" data-quiz="quizCorte" data-ok="0">1/3</button>
+    </div>
+    <div class="quiz-fb" id="fb-quizCorte"></div>
+    <div class="quiz-hint">💡 Corte: 3 com 9 (÷3) → 1 e 3. Corte: 4 com 8 (÷4) → 1 e 2. Resultado: 1/2 × 1/3 = 1/6 ✅</div>
+  </div>
+
+  <button class="btn btn-pk" data-tab="3">Ver porcentagem 👉</button>
+</div>
+
+<!-- ══ SEÇÃO 3 — PORCENTAGEM ══ -->
+<div class="section" id="sec3">
+  <div class="mascot">
+    <div class="mascot-emoji">🦉</div>
+    <div>
+      <div class="mascot-name">Olívio diz</div>
+      <div class="mascot-text">Porcentagem é só uma fração com denominador <strong>100</strong>! Quando você vê 50%, está dizendo <strong>50 de cada 100</strong> — que é a mesma coisa que 1/2. 🎯</div>
+    </div>
+  </div>
+
+  <div class="hero-card am">
+    <h2>% Porcentagem = Fração de 100</h2>
+    <p>"Por cento" significa "de cada cem". 30% = 30 de cada 100 partes.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔗 A ligação: % e fração</div>
+    <div class="box box-am">
+      <strong style="color:var(--am)">% = /100</strong><br><br>
+      50% =
+      <span class="fr" style="color:var(--p)"><span class="n">50</span><span class="d">100</span></span>
+      =
+      <span class="fr" style="color:var(--g)"><span class="n">1</span><span class="d">2</span></span>
+      (simplificado pelo MDC=50)<br><br>
+      25% =
+      <span class="fr" style="color:var(--p)"><span class="n">25</span><span class="d">100</span></span>
+      =
+      <span class="fr" style="color:var(--g)"><span class="n">1</span><span class="d">4</span></span>
+    </div>
+
+    <div class="inteiro-wrap mt">
+      <div class="inteiro-label">O inteiro = 100% = 1</div>
+      <div class="inteiro-bar">
+        <div class="inteiro-part filled-pk" style="flex:25;font-size:0.65rem">25%</div>
+        <div class="inteiro-part filled-g"  style="flex:25;font-size:0.65rem">25%</div>
+        <div class="inteiro-part filled-am" style="flex:25;font-size:0.65rem">25%</div>
+        <div class="inteiro-part filled-b"  style="flex:25;font-size:0.65rem">25%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📌 Os % mais importantes — decore!</div>
+    <div class="pct-grid">
+      <div class="pct-card p"><div class="pct-num">10%</div><div class="pct-eq">= 1/10</div></div>
+      <div class="pct-card g"><div class="pct-num">20%</div><div class="pct-eq">= 1/5</div></div>
+      <div class="pct-card pk"><div class="pct-num">25%</div><div class="pct-eq">= 1/4</div></div>
+      <div class="pct-card am"><div class="pct-num">50%</div><div class="pct-eq">= 1/2</div></div>
+      <div class="pct-card b"><div class="pct-num">75%</div><div class="pct-eq">= 3/4</div></div>
+      <div class="pct-card p"><div class="pct-num">100%</div><div class="pct-eq">= 1 (inteiro!)</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔄 Converter: % ↔ fração</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-dot am">%→</div>
+        <div class="step-body">
+          <strong>Porcentagem → fração:</strong> coloca o número sobre 100 e simplifica pelo MDC.<br>
+          40% =
+          <span class="fr" style="color:var(--am)"><span class="n">40</span><span class="d">100</span></span>
+          → MDC(40,100)=20 →
+          <span class="fr" style="color:var(--g)"><span class="n">2</span><span class="d">5</span></span>
+          ✅
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot g">→%</div>
+        <div class="step-body">
+          <strong>Fração → porcentagem:</strong> multiplique por 100.<br>
+          <span class="fr" style="color:var(--p)"><span class="n">3</span><span class="d">4</span></span>
+          × 100 = 75 → <strong>75%</strong> ✅<br>
+          <span class="fr" style="color:var(--p)"><span class="n">1</span><span class="d">5</span></span>
+          × 100 = 20 → <strong>20%</strong> ✅
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧮 Calcular X% de um número</div>
+    <p style="font-size:0.9rem; color:var(--tx2); font-weight:500; margin-bottom:10px">"X% de Y" = X/100 × Y</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-dot emoji">📌</div>
+        <div class="step-body"><strong>30% de 200:</strong><br>
+        30/100 × 200 = 30 × 2 = <strong>60</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-dot emoji">📌</div>
+        <div class="step-body"><strong>25% de 80:</strong><br>
+        1/4 × 80 = <strong>20</strong> (25% = 1/4, então divida por 4!)</div>
+      </div>
+      <div class="step">
+        <div class="step-dot emoji">💡</div>
+        <div class="step-body"><strong>Atalho para 10%:</strong> divide por 10.<br>
+        10% de 350 = 350 ÷ 10 = <strong>35</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="quizPct">
+    <div class="card-title"><span class="pill pill-am">Teste rápido</span></div>
+    <div class="quiz-q">Qual fração equivale a 75%?</div>
+    <div class="quiz-opts">
+      <button class="quiz-opt" data-quiz="quizPct" data-ok="0">7/5</button>
+      <button class="quiz-opt" data-quiz="quizPct" data-ok="1">3/4</button>
+      <button class="quiz-opt" data-quiz="quizPct" data-ok="0">7/10</button>
+      <button class="quiz-opt" data-quiz="quizPct" data-ok="0">4/3</button>
+    </div>
+    <div class="quiz-fb" id="fb-quizPct"></div>
+    <div class="quiz-hint">💡 75% = 75/100. MDC(75,100)=25 → 75÷25=3, 100÷25=4 → 3/4 ✅</div>
+  </div>
+
+  <button class="btn btn-am" data-tab="4">Ver expressões com frações 👉</button>
+</div>
+
+<!-- ══ SEÇÃO 4 — EXPRESSÕES ══ -->
+<div class="section" id="sec4">
+  <div class="mascot">
+    <div class="mascot-emoji">🦉</div>
+    <div>
+      <div class="mascot-name">Olívio diz</div>
+      <div class="mascot-text">O <strong>Corte Cruzado</strong> é o segredo! Você corta números antes de multiplicar e tudo fica muito mais fácil. Essa técnica caiu no seu último simulado! ✂️</div>
+    </div>
+  </div>
+
+  <div class="hero-card azul">
+    <h2>✂️ Corte Cruzado + Expressões</h2>
+    <p>Aprenda a cortar frações antes de multiplicar — depois é só resolver de dentro pra fora!</p>
+  </div>
+
+  <!-- ── CARD 1: O QUE É O CORTE ── -->
+  <div class="card">
+    <div class="card-title">✂️ O que é o Corte Cruzado?</div>
+    <div class="box box-p">
+      Quando você vai <strong>multiplicar frações</strong>, pode dividir um número de <strong>cima</strong> com um número de <strong>baixo</strong> (de frações diferentes) pelo mesmo valor antes de multiplicar!
+    </div>
+
+    <div style="background:var(--p-light); border-radius:14px; padding:16px; text-align:center; margin:12px 0;">
+      <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--p); margin-bottom:10px">Sem corte — do jeito demorado</div>
+      <div style="display:inline-flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:center;">
+        <span class="fr-big" style="color:var(--p)"><span class="n">2</span><span class="d">4</span></span>
+        <span style="font-size:1.3rem; font-weight:900">×</span>
+        <span class="fr-big" style="color:var(--b)"><span class="n">1</span><span class="d">6</span></span>
+        <span style="font-size:1.3rem; font-weight:900">=</span>
+        <span class="fr-big" style="color:var(--tx2)"><span class="n">2</span><span class="d">24</span></span>
+        <span style="font-size:1.3rem; font-weight:900">=</span>
+        <span class="fr-big" style="color:var(--tx)"><span class="n">1</span><span class="d">12</span></span>
+      </div>
+    </div>
+
+    <div class="box box-am" style="text-align:center; font-size:0.9rem;">
+      O <strong style="color:var(--pk)">2</strong> (em cima da 1ª fração) e o <strong style="color:var(--pk)">6</strong> (em baixo da 2ª fração) são divisíveis por 2!<br>
+      <span style="font-size:0.82rem; margin-top:4px; display:block">2 ÷ 2 = <strong>1</strong> &nbsp;&nbsp; 6 ÷ 2 = <strong>3</strong></span>
+    </div>
+
+    <div class="corte-box" style="margin:12px 0;">
+      <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--g); width:100%; text-align:center; margin-bottom:8px;">Com o corte — muito mais rápido ✂️</div>
+      <span class="fr-big" style="color:var(--p)">
+        <span class="n"><span class="c-old">2</span><span class="c-new">1</span></span>
+        <span class="d">4</span>
+      </span>
+      <span style="font-size:1.3rem; font-weight:900">×</span>
+      <span class="fr-big" style="color:var(--b)">
+        <span class="n">1</span>
+        <span class="d"><span class="c-old">6</span><span class="c-new">3</span></span>
+      </span>
+      <span style="font-size:1.3rem; font-weight:900">=</span>
+      <span class="fr-big" style="color:var(--g)"><span class="n">1</span><span class="d">12</span></span>
+    </div>
+    <div class="box box-g" style="font-size:0.85rem; text-align:center;">
+      1 × 1 = 1 no numerador &nbsp;·&nbsp; 4 × 3 = 12 no denominador → <strong>1/12</strong> ✅
+    </div>
+  </div>
+
+  <!-- ── CARD 2: OUTRO EXEMPLO ── -->
+  <div class="card">
+    <div class="card-title">📐 Tente você — outro exemplo</div>
+    <div style="text-align:center; padding:14px; background:var(--am-light); border-radius:14px; margin-bottom:12px;">
+      <span class="fr-big" style="color:var(--am)"><span class="n">3</span><span class="d">10</span></span>
+      <span style="font-size:1.3rem; font-weight:900; margin:0 10px">×</span>
+      <span class="fr-big" style="color:var(--am)"><span class="n">5</span><span class="d">9</span></span>
+    </div>
+    <button class="btn btn-ghost" data-reveal="corteEx2">✂️ Ver o corte</button>
+    <div class="reveal-content" id="corteEx2">
+      <div class="steps mt">
+        <div class="step">
+          <div class="step-dot pk">1</div>
+          <div class="step-body">Corta <strong>3</strong> (cima da 1ª) com <strong>9</strong> (baixo da 2ª): ambos ÷3 → <strong>1</strong> e <strong>3</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-dot g">2</div>
+          <div class="step-body">Corta <strong>5</strong> (cima da 2ª) com <strong>10</strong> (baixo da 1ª): ambos ÷5 → <strong>1</strong> e <strong>2</strong></div>
+        </div>
+      </div>
+      <div class="corte-box" style="margin-top:12px;">
+        <span class="fr-big" style="color:var(--am)">
+          <span class="n"><span class="c-old">3</span><span class="c-new">1</span></span>
+          <span class="d"><span class="c-old">10</span><span class="c-new">2</span></span>
+        </span>
+        <span style="font-size:1.3rem; font-weight:900">×</span>
+        <span class="fr-big" style="color:var(--am)">
+          <span class="n"><span class="c-old">5</span><span class="c-new">1</span></span>
+          <span class="d"><span class="c-old">9</span><span class="c-new">3</span></span>
+        </span>
+        <span style="font-size:1.3rem; font-weight:900">=</span>
+        <span class="fr-big" style="color:var(--g)"><span class="n">1</span><span class="d">6</span></span>
+      </div>
+      <div class="box box-g" style="font-size:0.85rem; margin-top:8px; text-align:center;">1 × 1 = 1 · 2 × 3 = 6 → <strong>1/6</strong> ✅</div>
+    </div>
+  </div>
+
+  <!-- ── CARD 3: TRIPLO CORTE (do simulado) ── -->
+  <div class="card">
+    <div class="card-title">🔗 Triplo Corte — 3 frações de uma vez!</div>
+    <p style="font-size:0.88rem; color:var(--tx2); font-weight:500; margin-bottom:10px">Esse grupo apareceu no seu último simulado. Parece difícil, mas o corte resolve tudo!</p>
+
+    <div style="background:#1e1b4b; border-radius:14px; padding:14px; text-align:center; margin-bottom:14px; overflow-x:auto;">
+      <span class="fr-big" style="color:#fcd34d"><span class="n">48</span><span class="d">35</span></span>
+      <span style="color:#c4b5fd; font-size:1.1rem; font-weight:800; margin:0 8px">×</span>
+      <span class="fr-big" style="color:#fcd34d"><span class="n">42</span><span class="d">14</span></span>
+      <span style="color:#c4b5fd; font-size:1.1rem; font-weight:800; margin:0 8px">×</span>
+      <span class="fr-big" style="color:#fcd34d"><span class="n">70</span><span class="d">12</span></span>
+    </div>
+
+    <button class="btn btn-ghost" data-reveal="tripleCorte">✂️ Ver os 3 cortes</button>
+    <div class="reveal-content" id="tripleCorte">
+      <div class="steps mt">
+        <div class="step">
+          <div class="step-dot pk">1</div>
+          <div class="step-body">Corta <strong>48</strong> com <strong>12</strong> (÷12): 48→<strong>4</strong>, 12→<strong>1</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-dot g">2</div>
+          <div class="step-body">Corta <strong>42</strong> com <strong>14</strong> (÷14): 42→<strong>3</strong>, 14→<strong>1</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-dot b">3</div>
+          <div class="step-body">Corta <strong>70</strong> com <strong>35</strong> (÷35): 70→<strong>2</strong>, 35→<strong>1</strong></div>
+        </div>
+      </div>
+      <div class="corte-box" style="margin-top:12px; gap:6px;">
+        <span class="fr-big" style="color:var(--am)">
+          <span class="n"><span class="c-old">48</span><span class="c-new">4</span></span>
+          <span class="d"><span class="c-old">35</span><span class="c-new">1</span></span>
+        </span>
+        <span style="font-size:1.1rem; font-weight:900">×</span>
+        <span class="fr-big" style="color:var(--am)">
+          <span class="n"><span class="c-old">42</span><span class="c-new">3</span></span>
+          <span class="d"><span class="c-old">14</span><span class="c-new">1</span></span>
+        </span>
+        <span style="font-size:1.1rem; font-weight:900">×</span>
+        <span class="fr-big" style="color:var(--am)">
+          <span class="n"><span class="c-old">70</span><span class="c-new">2</span></span>
+          <span class="d"><span class="c-old">12</span><span class="c-new">1</span></span>
+        </span>
+        <span style="font-size:1.1rem; font-weight:900">=</span>
+        <span style="color:var(--g); font-weight:900; font-size:1.5rem">4 × 3 × 2 = <strong>24</strong> ✅</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CARD 4: HIERARQUIA ── -->
+  <div class="card">
+    <div class="card-title">🏗️ Ordem: ( ) → [ ] → { }</div>
+    <div class="box box-b">
+      Expressões com chaves e colchetes: resolva sempre <strong>de dentro para fora</strong>!
+    </div>
+    <div style="margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:6px;">
+      <div class="hier-box" style="background:var(--pk-light); border:2px solid var(--pk); color:var(--pk); width:85%;">( ) Parênteses — primeiro!</div>
+      <div style="font-size:1.6rem; color:var(--tx2); font-weight:900; line-height:1">↓</div>
+      <div class="hier-box" style="background:var(--b-light); border:2px solid var(--b); color:var(--b); width:85%;">[ ] Colchetes — segundo</div>
+      <div style="font-size:1.6rem; color:var(--tx2); font-weight:900; line-height:1">↓</div>
+      <div class="hier-box" style="background:var(--am-light); border:2px solid var(--am); color:var(--am); width:85%;">{ } Chaves — por último</div>
+    </div>
+  </div>
+
+  <!-- ── CARD 5: EXPRESSÃO DO SIMULADO ── -->
+  <div class="card">
+    <div class="card-title">🎯 Expressão do Simulado — resolvida!</div>
+    <p style="font-size:0.88rem; color:var(--tx2); font-weight:500; margin-bottom:10px">Caiu na última prova! Agora você já conhece todos os truques para resolver.</p>
+
+    <div style="background:#1e1b4b; border-radius:14px; padding:16px 12px; text-align:center; overflow-x:auto; margin-bottom:14px; color:white; font-family:'Courier New',monospace; line-height:2.4;">
+      <span style="font-size:1.1rem; font-weight:800">4 ×</span>
+      <span style="border:2px solid #a78bfa; border-radius:8px; padding:6px 10px; display:inline-block; margin:0 4px">
+        <span class="fr" style="color:#fcd34d"><span class="n">121</span><span class="d">24</span></span>
+        <span style="color:#c4b5fd"> × </span>
+        <span class="fr" style="color:#fcd34d"><span class="n">120</span><span class="d">11</span></span>
+        <span style="color:#c4b5fd"> − 2 × </span>
+        <span style="border:2px solid #6ee7b7; border-radius:6px; padding:4px 8px; display:inline-block; margin:0 2px">
+          <span style="border:2px solid #f9a8d4; border-radius:4px; padding:2px 6px; display:inline-block; margin:0 1px">
+            <span class="fr" style="color:#fcd34d"><span class="n">169</span><span class="d">14</span></span>
+            <span style="color:#c4b5fd"> × </span>
+            <span class="fr" style="color:#fcd34d"><span class="n">7</span><span class="d">13</span></span>
+            <span style="color:#c4b5fd"> + 1</span>
+          </span>
+          <span style="color:#c4b5fd"> × </span>
+          <span style="border:2px solid #6ee7b7; border-radius:4px; padding:2px 6px; display:inline-block; margin:0 1px">
+            <span class="fr" style="color:#fcd34d"><span class="n">48</span><span class="d">35</span></span>
+            <span style="color:#c4b5fd"> × </span>
+            <span class="fr" style="color:#fcd34d"><span class="n">42</span><span class="d">14</span></span>
+            <span style="color:#c4b5fd"> × </span>
+            <span class="fr" style="color:#fcd34d"><span class="n">70</span><span class="d">12</span></span>
+          </span>
+        </span>
+      </span>
+      <span style="color:#c4b5fd; font-size:1.1rem; font-weight:800"> : 3</span>
+    </div>
+
+    <button class="btn btn-ghost" data-reveal="simulado">👀 Resolver passo a passo</button>
+    <div class="reveal-content" id="simulado">
+      <div class="steps mt">
+        <div class="step">
+          <div class="step-dot pk">1</div>
+          <div class="step-body">
+            <strong>( ) rosa — corte cruzado</strong><br>
+            <span class="fr" style="color:var(--p)"><span class="n">169</span><span class="d">14</span></span> ×
+            <span class="fr" style="color:var(--p)"><span class="n">7</span><span class="d">13</span></span>
+            → 169÷13=<strong>13</strong> · 7÷7=<strong>1</strong> · 14÷7=<strong>2</strong><br>
+            =
+            <span class="fr" style="color:var(--g)"><span class="n">13</span><span class="d">2</span></span>
+            + 1 =
+            <span class="fr" style="color:var(--g)"><span class="n">13</span><span class="d">2</span></span>
+            +
+            <span class="fr" style="color:var(--g)"><span class="n">2</span><span class="d">2</span></span>
+            = <strong style="color:var(--pk)"><span class="fr"><span class="n">15</span><span class="d">2</span></span></strong>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot g">2</div>
+          <div class="step-body">
+            <strong>( ) verde — triplo corte</strong><br>
+            48÷12=<strong>4</strong> · 42÷14=<strong>3</strong> · 70÷35=<strong>2</strong><br>
+            = 4 × 3 × 2 = <strong style="color:var(--g)">24</strong>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot b">3</div>
+          <div class="step-body">
+            <strong>[ ] — multiplica os dois ( ) e o 2×</strong><br>
+            <span class="fr" style="color:var(--pk)"><span class="n">15</span><span class="d">2</span></span>
+            × 24 = 15 × 12 = <strong style="color:var(--b)">180</strong><br>
+            2 × 180 = <strong style="color:var(--b)">360</strong>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot am">4</div>
+          <div class="step-body">
+            <strong>Produto fora dos colchetes — corte!</strong><br>
+            <span class="fr" style="color:var(--p)"><span class="n">121</span><span class="d">24</span></span> ×
+            <span class="fr" style="color:var(--p)"><span class="n">120</span><span class="d">11</span></span>
+            → 121÷11=<strong>11</strong> · 120÷24=<strong>5</strong><br>
+            = 11 × 5 = <strong style="color:var(--am)">55</strong>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot">5</div>
+          <div class="step-body">
+            <strong>{ } — resolve as chaves</strong><br>
+            55 − 360 = <strong style="color:var(--p)">−305</strong>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot emoji">✅</div>
+          <div class="step-body">
+            <strong>Resultado final</strong><br>
+            4 × (−305) ÷ 3 = −1220 ÷ 3 =
+            <span style="color:var(--pk); font-weight:900">−<span class="fr"><span class="n">1220</span><span class="d">3</span></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── QUIZ ── -->
+  <div class="card" id="quizEq">
+    <div class="card-title"><span class="pill pill-b">Teste rápido ✂️</span></div>
+    <div class="quiz-q">Use o corte cruzado: quanto é
+      <span class="fr" style="color:var(--p)"><span class="n">3</span><span class="d">5</span></span> ×
+      <span class="fr" style="color:var(--b)"><span class="n">10</span><span class="d">9</span></span> ?
+    </div>
+    <div class="quiz-opts">
+      <button class="quiz-opt" data-quiz="quizEq" data-ok="0">30/45</button>
+      <button class="quiz-opt" data-quiz="quizEq" data-ok="1">2/3</button>
+      <button class="quiz-opt" data-quiz="quizEq" data-ok="0">1/3</button>
+      <button class="quiz-opt" data-quiz="quizEq" data-ok="0">6/5</button>
+    </div>
+    <div class="quiz-fb" id="fb-quizEq"></div>
+    <div class="quiz-hint">💡 Corta 3 com 9 (÷3 → 1 e 3) e 5 com 10 (÷5 → 1 e 2): 1/1 × 2/3 = 2/3 ✅</div>
+  </div>
+
+  <button class="btn btn-b" data-tab="5">Ir pro treino 🧪 →</button>
+</div>
+
+<!-- ══ SEÇÃO 5 — TREINO ══ -->
+<div class="section" id="sec5">
+  <div class="mascot">
+    <div class="mascot-emoji">🦉</div>
+    <div>
+      <div class="mascot-name">Olívio diz</div>
+      <div class="mascot-text">Hora de mostrar o que você aprendeu! Tenta sozinha antes de ver a explicação. Cada acerto = uma ⭐! 🎯</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🏋️ Questões de Treino</div>
+    <p style="font-size:0.88rem; color:var(--tx2); font-weight:500">Resolve antes de ver a resposta!</p>
+    <div class="score-bar-wrap mt8"><div class="score-bar-fill" id="scoreBar" style="width:0%"></div></div>
+    <div class="score-txt" id="scoreText">0 de 4 respondidas</div>
+  </div>
+
+  <div class="streak" id="streakEl">🔥 <span id="streakNum">2</span> acertos seguidos!</div>
+
+  <div class="card" id="q1">
+    <div class="card-title"><span class="pill pill-pk">Q1 — Multiplicar com corte</span></div>
+    <div class="quiz-q">Usando o truque do corte, quanto é <span class="fr" style="color:var(--p)"><span class="n">5</span><span class="d">6</span></span> × <span class="fr" style="color:var(--g)"><span class="n">3</span><span class="d">10</span></span>?</div>
+    <div class="quiz-opts">
+      <button class="quiz-opt" data-treino="q1" data-ok="0" data-msg="Corte 5 com 10 (÷5): 1 e 2. Corte 3 com 6 (÷3): 1 e 2. Resulta em 1/2 × 1/2 = 1/4.">15/60</button>
+      <button class="quiz-opt" data-treino="q1" data-ok="1" data-msg="🎉 Perfeito! Corte: 5 com 10 (÷5)=1e2, 3 com 6 (÷3)=1e2 → 1/2 × 1/2 = 1/4 ✅">1/4</button>
+      <button class="quiz-opt" data-treino="q1" data-ok="0" data-msg="Corte 5 com 10 (÷5): 1 e 2. Corte 3 com 6 (÷3): 1 e 2. Resulta em 1/2 × 1/2 = 1/4.">8/16</button>
+      <button class="quiz-opt" data-treino="q1" data-ok="0" data-msg="Corte 5 com 10 (÷5): 1 e 2. Corte 3 com 6 (÷3): 1 e 2. Resulta em 1/2 × 1/2 = 1/4.">1/2</button>
+    </div>
+    <div class="quiz-fb" id="fb-q1"></div>
+  </div>
+
+  <div class="card" id="q2">
+    <div class="card-title"><span class="pill pill-am">Q2 — Porcentagem</span></div>
+    <div class="quiz-q">Quanto é 20% de 150?</div>
+    <div class="quiz-opts">
+      <button class="quiz-opt" data-treino="q2" data-ok="0" data-msg="20% = 1/5. Então 1/5 de 150 = 150÷5 = 30.">15</button>
+      <button class="quiz-opt" data-treino="q2" data-ok="1" data-msg="🎉 Correto! 20% = 1/5 → 150÷5 = 30 ✅">30</button>
+      <button class="quiz-opt" data-treino="q2" data-ok="0" data-msg="20% = 1/5. Então 1/5 de 150 = 150÷5 = 30.">25</button>
+      <button class="quiz-opt" data-treino="q2" data-ok="0" data-msg="20% = 1/5. Então 1/5 de 150 = 150÷5 = 30.">50</button>
+    </div>
+    <div class="quiz-fb" id="fb-q2"></div>
+  </div>
+
+  <div class="card" id="q3">
+    <div class="card-title"><span class="pill pill-b">Q3 — Corte Cruzado ✂️</span></div>
+    <div class="quiz-q">Use o corte cruzado e calcule:
+      <span class="fr" style="color:var(--p)"><span class="n">4</span><span class="d">9</span></span> ×
+      <span class="fr" style="color:var(--b)"><span class="n">3</span><span class="d">8</span></span>
+    </div>
+    <div class="quiz-opts">
+      <button class="quiz-opt" data-treino="q3" data-ok="0" data-msg="Corte: 4 com 8 (÷4→1 e 2) e 3 com 9 (÷3→1 e 3). Resultado: 1/3 × 1/2 = 1/6.">12/72</button>
+      <button class="quiz-opt" data-treino="q3" data-ok="0" data-msg="Corte: 4 com 8 (÷4→1 e 2) e 3 com 9 (÷3→1 e 3). Resultado: 1/3 × 1/2 = 1/6.">1/4</button>
+      <button class="quiz-opt" data-treino="q3" data-ok="1" data-msg="🎉 Perfeito! Corte 4÷4=1, 8÷4=2; corte 3÷3=1, 9÷3=3 → 1/3 × 1/2 = 1/6 ✅">1/6</button>
+      <button class="quiz-opt" data-treino="q3" data-ok="0" data-msg="Corte: 4 com 8 (÷4→1 e 2) e 3 com 9 (÷3→1 e 3). Resultado: 1/3 × 1/2 = 1/6.">2/3</button>
+    </div>
+    <div class="quiz-fb" id="fb-q3"></div>
+  </div>
+
+  <div class="card" id="q4">
+    <div class="card-title"><span class="pill pill-g">Q4 — Soma e inteiro 🔥</span></div>
+    <div class="quiz-q">João comeu <span class="fr" style="color:var(--p)"><span class="n">1</span><span class="d">4</span></span> de uma pizza e Maria comeu <span class="fr" style="color:var(--g)"><span class="n">3</span><span class="d">8</span></span>. Que fração da pizza foi comida?</div>
+    <div class="quiz-opts">
+      <button class="quiz-opt" data-treino="q4" data-ok="0" data-msg="MMC(4,8)=8. 1/4=2/8. Então 2/8+3/8=5/8.">4/12</button>
+      <button class="quiz-opt" data-treino="q4" data-ok="1" data-msg="🎉 Incrível! MMC(4,8)=8 → 2/8+3/8=5/8 ✅">5/8</button>
+      <button class="quiz-opt" data-treino="q4" data-ok="0" data-msg="MMC(4,8)=8. 1/4=2/8. Então 2/8+3/8=5/8.">1/2</button>
+      <button class="quiz-opt" data-treino="q4" data-ok="0" data-msg="MMC(4,8)=8. 1/4=2/8. Então 2/8+3/8=5/8.">7/8</button>
+    </div>
+    <div class="quiz-fb" id="fb-q4"></div>
+  </div>
+
+  <div class="card" id="parabens" style="display:none; text-align:center">
+    <div style="font-size:2.8rem; margin-bottom:10px">🎉</div>
+    <div style="font-size:1.25rem; font-weight:900; color:var(--p); margin-bottom:8px">Você arrasou!</div>
+    <p style="font-size:0.92rem; color:var(--tx2); font-weight:500">Revisão de Frações completa!<br>Você está pronta para a prova! 💪⭐</p>
+    <button class="btn btn-p" style="margin-top:16px" data-tab="0">Revisar do início 🔄</button>
+    <button class="btn btn-ghost" style="margin-top:8px; font-size:0.82rem; min-height:44px" data-action="limpar">Apagar progresso e recomeçar</button>
+  </div>
+</div>
+
+<!-- ══ SEÇÃO 6 — RESUMO ══ -->
+<div class="section" id="sec6">
+  <div class="mascot">
+    <div class="mascot-emoji">🦉</div>
+    <div>
+      <div class="mascot-name">Olívio diz</div>
+      <div class="mascot-text">Tudo numa tela só! Guarda esse resumo pra véspera de prova. 📌</div>
+    </div>
+  </div>
+
+  <div class="hero-card roxo">
+    <h2>📋 Folha de Cola Visual</h2>
+    <p>Os truques principais em cards rápidos!</p>
+  </div>
+
+  <!-- ── Corte Cruzado ── -->
+  <div class="card">
+    <div class="card-title">✂️ Corte Cruzado — o truque da multiplicação</div>
+    <div class="box box-p" style="font-size:0.88rem;">
+      Antes de multiplicar, veja se um <strong>numerador</strong> e um <strong>denominador</strong> (de frações diferentes) são divisíveis pelo mesmo número.
+    </div>
+    <div class="corte-box" style="margin-top:12px;">
+      <span class="fr-big" style="color:var(--p)">
+        <span class="n"><span class="c-old">2</span><span class="c-new">1</span></span>
+        <span class="d">4</span>
+      </span>
+      <span style="font-size:1.2rem; font-weight:900">×</span>
+      <span class="fr-big" style="color:var(--b)">
+        <span class="n">1</span>
+        <span class="d"><span class="c-old">6</span><span class="c-new">3</span></span>
+      </span>
+      <span style="font-size:1.2rem; font-weight:900">=</span>
+      <span class="fr-big" style="color:var(--g)"><span class="n">1</span><span class="d">12</span></span>
+    </div>
+    <div style="text-align:center; font-size:0.8rem; color:var(--tx2); font-weight:600; margin-top:6px;">2 e 6 dividem por 2 → vira 1 e 3</div>
+  </div>
+
+  <!-- ── Somar e Subtrair ── -->
+  <div class="card">
+    <div class="card-title">➕ Somar e Subtrair Frações</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-dot pk">1</div>
+        <div class="step-body">Encontre o <strong>MMC</strong> dos denominadores</div>
+      </div>
+      <div class="step">
+        <div class="step-dot g">2</div>
+        <div class="step-body">Transforme as frações para terem o <strong>mesmo denominador</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-dot b">3</div>
+        <div class="step-body">Some (ou subtraia) só os <strong>numeradores</strong></div>
+      </div>
+    </div>
+    <div class="box box-g" style="margin-top:10px; text-align:center; font-size:0.9rem;">
+      <span class="fr" style="color:var(--g)"><span class="n">1</span><span class="d">3</span></span>
+      +
+      <span class="fr" style="color:var(--g)"><span class="n">1</span><span class="d">4</span></span>
+      &nbsp; MMC=12 &nbsp;→&nbsp;
+      <span class="fr" style="color:var(--g)"><span class="n">4</span><span class="d">12</span></span>
+      +
+      <span class="fr" style="color:var(--g)"><span class="n">3</span><span class="d">12</span></span>
+      =
+      <span class="fr" style="color:var(--g)"><span class="n">7</span><span class="d">12</span></span>
+    </div>
+  </div>
+
+  <!-- ── Hierarquia ── -->
+  <div class="card">
+    <div class="card-title">🏗️ Expressões com Colchetes e Chaves</div>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:8px;">
+      <div class="hier-box" style="background:var(--pk-light); border:2px solid var(--pk); color:var(--pk); width:90%;">( ) Parênteses — resolve primeiro</div>
+      <div style="font-size:1.5rem; color:var(--tx2); font-weight:900; line-height:1">↓</div>
+      <div class="hier-box" style="background:var(--b-light); border:2px solid var(--b); color:var(--b); width:90%;">[ ] Colchetes — resolve segundo</div>
+      <div style="font-size:1.5rem; color:var(--tx2); font-weight:900; line-height:1">↓</div>
+      <div class="hier-box" style="background:var(--am-light); border:2px solid var(--am); color:var(--am); width:90%;">{ } Chaves — resolve por último</div>
+    </div>
+    <div class="box box-b" style="margin-top:12px; font-size:0.85rem; text-align:center;">
+      Use o <strong>corte cruzado</strong> sempre que tiver multiplicação de frações dentro!
+    </div>
+  </div>
+
+  <!-- ── Porcentagem ── -->
+  <div class="card">
+    <div class="card-title">% Porcentagem → Fração</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+      <div class="box box-p" style="text-align:center; padding:10px 8px; font-size:0.88rem;">
+        <div style="font-size:1.1rem; font-weight:900; color:var(--p)">10%</div>
+        <div>=
+          <span class="fr" style="color:var(--p)"><span class="n">1</span><span class="d">10</span></span>
+        </div>
+      </div>
+      <div class="box box-g" style="text-align:center; padding:10px 8px; font-size:0.88rem;">
+        <div style="font-size:1.1rem; font-weight:900; color:var(--g)">20%</div>
+        <div>=
+          <span class="fr" style="color:var(--g)"><span class="n">1</span><span class="d">5</span></span>
+        </div>
+      </div>
+      <div class="box box-b" style="text-align:center; padding:10px 8px; font-size:0.88rem;">
+        <div style="font-size:1.1rem; font-weight:900; color:var(--b)">25%</div>
+        <div>=
+          <span class="fr" style="color:var(--b)"><span class="n">1</span><span class="d">4</span></span>
+        </div>
+      </div>
+      <div class="box box-pk" style="text-align:center; padding:10px 8px; font-size:0.88rem;">
+        <div style="font-size:1.1rem; font-weight:900; color:var(--pk)">50%</div>
+        <div>=
+          <span class="fr" style="color:var(--pk)"><span class="n">1</span><span class="d">2</span></span>
+        </div>
+      </div>
+      <div class="box box-am" style="text-align:center; padding:10px 8px; font-size:0.88rem; grid-column:1/3;">
+        <div style="font-size:1.1rem; font-weight:900; color:var(--am)">75%</div>
+        <div>=
+          <span class="fr" style="color:var(--am)"><span class="n">3</span><span class="d">4</span></span>
+          &nbsp;&nbsp;·&nbsp;&nbsp; X% de Y =
+          <span class="fr" style="color:var(--am)"><span class="n">X</span><span class="d">100</span></span>
+          × Y
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Mini expressão ── -->
+  <div class="card">
+    <div class="card-title">🎯 Mini revisão — expressão do simulado</div>
+    <div class="box box-p" style="font-size:0.85rem; line-height:1.9;">
+      <strong>① ( ) rosa</strong>
+      <span class="fr" style="color:var(--p)"><span class="n">169</span><span class="d">14</span></span>×
+      <span class="fr" style="color:var(--p)"><span class="n">7</span><span class="d">13</span></span>
+      +1 = <strong style="color:var(--pk)"><span class="fr"><span class="n">15</span><span class="d">2</span></span></strong><br>
+      <strong>② ( ) verde</strong>
+      <span class="fr" style="color:var(--p)"><span class="n">48</span><span class="d">35</span></span>×
+      <span class="fr" style="color:var(--p)"><span class="n">42</span><span class="d">14</span></span>×
+      <span class="fr" style="color:var(--p)"><span class="n">70</span><span class="d">12</span></span>
+      = <strong style="color:var(--g)">24</strong><br>
+      <strong>③ [ ]</strong>&nbsp;
+      <span class="fr" style="color:var(--pk)"><span class="n">15</span><span class="d">2</span></span>
+      × 24 = 180 &nbsp;·&nbsp; 2×180 = <strong style="color:var(--b)">360</strong><br>
+      <strong>④ fora dos [ ]</strong>&nbsp;
+      <span class="fr" style="color:var(--p)"><span class="n">121</span><span class="d">24</span></span>×
+      <span class="fr" style="color:var(--p)"><span class="n">120</span><span class="d">11</span></span>
+      = <strong style="color:var(--am)">55</strong><br>
+      <strong>⑤ { }</strong>&nbsp; 55 − 360 = <strong style="color:var(--p)">−305</strong><br>
+      <strong>⑥ resultado</strong>&nbsp; 4 × (−305) ÷ 3 =
+      <strong style="color:var(--pk)">−<span class="fr"><span class="n">1220</span><span class="d">3</span></span></strong>
+    </div>
+  </div>
+
+  <button class="btn btn-p" data-tab="5">Ir pro Treino 🧪 →</button>
+</div>
+
+<script>
+  var secoes  = document.querySelectorAll('.section');
+  var tabs    = document.querySelectorAll('.tab-btn');
+  var progs   = [14, 28, 43, 57, 71, 86, 100];
+  var scores  = { q1: null, q2: null, q3: null, q4: null };
+  var starIds = ['s1','s2','s3','s4'];
+  var starCount = 0;
+  var streak    = 0;
+  var LS_KEY    = 'olivio_fracoes_v2';
+
+  function salvar() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify({ scores: scores, stars: starCount })); } catch(e) {}
+  }
+
+  function carregar() {
+    try {
+      var d = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+      if (!d) return;
+      scores    = d.scores || scores;
+      starCount = Math.min(d.stars || 0, 4);
+      for (var i = 0; i < starCount; i++) {
+        var el = document.getElementById(starIds[i]);
+        if (el) el.classList.add('lit');
+      }
+      ['q1','q2','q3','q4'].forEach(function(qId) {
+        if (scores[qId] !== null)
+          document.getElementById(qId).querySelectorAll('.quiz-opt').forEach(function(o) { o.disabled = true; });
+      });
+      var vals = Object.values(scores);
+      var r    = vals.filter(function(v) { return v !== null; }).length;
+      var c    = vals.filter(function(v) { return v === true; }).length;
+      document.getElementById('scoreBar').style.width  = (r / 4 * 100) + '%';
+      document.getElementById('scoreText').textContent = c + ' certas de ' + r + ' respondidas';
+      if (r === 4) document.getElementById('parabens').style.display = 'block';
+    } catch(e) {}
+  }
+
+  function limpar() {
+    try { localStorage.removeItem(LS_KEY); } catch(e) {}
+    scores = { q1: null, q2: null, q3: null, q4: null };
+    starCount = 0; streak = 0;
+    starIds.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove('lit');
+    });
+    ['q1','q2','q3','q4'].forEach(function(qId) {
+      document.getElementById(qId).querySelectorAll('.quiz-opt').forEach(function(o) { o.disabled = false; o.classList.remove('ok','nok'); });
+      var fb = document.getElementById('fb-' + qId);
+      fb.className = 'quiz-fb'; fb.innerHTML = '';
+    });
+    document.getElementById('scoreBar').style.width  = '0%';
+    document.getElementById('scoreText').textContent = '0 de 4 respondidas';
+    document.getElementById('parabens').style.display = 'none';
+    document.getElementById('streakEl').classList.remove('show');
+    showToast('Progresso apagado! Vamos de novo! 🔄');
+    goTab(5);
+  }
+
+  carregar();
+
+  function goTab(i) {
+    secoes.forEach(function(s, j) { s.classList.toggle('active', j === i); });
+    tabs.forEach(function(t, j)   { t.classList.toggle('active', j === i); });
+    document.getElementById('progressFill').style.width = progs[i] + '%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function revelar(id, btn) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('show');
+    if (btn) btn.style.display = 'none';
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, 1800);
+  }
+
+  function addStar() {
+    if (starCount < 4) {
+      var el = document.getElementById(starIds[starCount]);
+      if (el) el.classList.add('lit');
+      starCount++;
+      showToast('⭐ +1 estrela! ' + starCount + '/4');
+    }
+  }
+
+  function lancarConfetti() {
+    var cores = ['#7c3aed','#059669','#db2777','#f59e0b','#3b82f6','#ec4899','#10b981','#fbbf24'];
+    var wrap  = document.getElementById('cfWrap');
+    for (var i = 0; i < 90; i++) {
+      (function(n) {
+        setTimeout(function() {
+          var p = document.createElement('div');
+          p.className = 'cf';
+          var sz = Math.random() * 9 + 6;
+          p.style.cssText = [
+            'left:' + (Math.random()*100) + 'vw',
+            'width:' + sz + 'px',
+            'height:' + (sz*1.4) + 'px',
+            'background:' + cores[n % cores.length],
+            'border-radius:' + (Math.random() > 0.5 ? '50%' : '3px'),
+            'animation-duration:' + (Math.random()*2 + 2.2) + 's'
+          ].join(';');
+          wrap.appendChild(p);
+          setTimeout(function() { p.remove(); }, 4500);
+        }, n * 35);
+      })(i);
+    }
+  }
+
+  function responder(btn, ok, quizId) {
+    var card = document.getElementById(quizId);
+    card.querySelectorAll('.quiz-opt').forEach(function(o) { o.disabled = true; });
+    btn.classList.add(ok ? 'ok' : 'nok');
+    var fb = document.getElementById('fb-' + quizId);
+    fb.className = 'quiz-fb show ' + (ok ? 'ok' : 'nok');
+    fb.innerHTML = ok
+      ? '✅ <strong>Boa! Você acertou!</strong> 🌟'
+      : '❌ <strong>Quase lá!</strong> Leia a dica — você consegue!';
+  }
+
+  function responderTreino(btn, ok, qId, msg) {
+    if (scores[qId] !== null) return;
+    scores[qId] = ok;
+    document.getElementById(qId).querySelectorAll('.quiz-opt').forEach(function(o) { o.disabled = true; });
+    btn.classList.add(ok ? 'ok' : 'nok');
+    var fb = document.getElementById('fb-' + qId);
+    fb.className = 'quiz-fb show ' + (ok ? 'ok' : 'nok');
+    fb.innerHTML = (ok ? '✅ ' : '❌ Ops! ') + msg;
+    if (ok) { addStar(); streak++; } else { streak = 0; }
+    var se = document.getElementById('streakEl');
+    if (streak >= 2) { document.getElementById('streakNum').textContent = streak; se.classList.add('show'); }
+    else { se.classList.remove('show'); }
+    atualizarScore();
+  }
+
+  function atualizarScore() {
+    var vals = Object.values(scores);
+    var r    = vals.filter(function(v) { return v !== null; }).length;
+    var c    = vals.filter(function(v) { return v === true; }).length;
+    document.getElementById('scoreBar').style.width  = (r / 4 * 100) + '%';
+    document.getElementById('scoreText').textContent = c + ' certas de ' + r + ' respondidas';
+    salvar();
+    if (r === 4) { document.getElementById('parabens').style.display = 'block'; setTimeout(lancarConfetti, 300); }
+  }
+
+  var txStart = 0, tyStart = 0;
+  document.addEventListener('touchstart', function(e) { txStart = e.touches[0].clientX; tyStart = e.touches[0].clientY; }, { passive: true });
+
+  function handleBtn(btn) {
+    if (!btn || btn.disabled) return;
+    var d = btn.dataset;
+    if      (d.tab !== undefined)   goTab(+d.tab);
+    else if (d.reveal)              revelar(d.reveal, btn);
+    else if (d.quiz)                responder(btn, d.ok === '1', d.quiz);
+    else if (d.treino)              responderTreino(btn, d.ok === '1', d.treino, d.msg);
+    else if (d.action === 'limpar') limpar();
+  }
+
+  document.addEventListener('touchend', function(e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    if (Math.abs(e.changedTouches[0].clientX - txStart) > 10) return;
+    if (Math.abs(e.changedTouches[0].clientY - tyStart) > 10) return;
+    e.preventDefault();
+    handleBtn(btn);
+  }, { passive: false });
+
+  document.addEventListener('click', function(e) { handleBtn(e.target.closest('button')); });
+</script>
+</body>
+</html>
